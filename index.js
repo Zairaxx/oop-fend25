@@ -1,7 +1,9 @@
 const user = {
+    //egenskaper (properties)
     name:"Brandon",
     age: 31,
     hobbies: [],
+    //metod
     greet: function(){
         console.log("Hej!")
     }
@@ -9,7 +11,7 @@ const user = {
 
 let fruits = ["Äpple","Päron","Mango"];
 
-let fruitsInstance = new Array("Äpple","Päron","Mango")
+// let fruits = new Array("Äpple","Päron","Mango")
 
 let milkshakes = fruits.map((x) => {return x + "milkshake"}) 
 
@@ -24,29 +26,29 @@ class User {
     constructor(name,age){
         this.name = name;
         this.age = age;
-        this.isLegal = age > 18
+        this.isLegal = age > 18;
+        this.email = name + "@ankademin.se";
     }
 
     greet(){
         console.log("Hej! Jag heter " + this.name)
     }
-
 }
 
-
-// if(2+2 === 4){
-//     return "True"
-// } else {
-//     return "False"
-// }
-
-
-// What ? True : False
-
-2+2=== 4 ? "Hej" : "Hejdå"
+class Admin extends User {
+    constructor(name,age){
+        super(name,age);
+        this.isAdmin = true;
+    }
+    deleteUser(id){
+        console.log("Deleting user with id: " + id);
+    }
+}
 
 // Två instanser av klassen User
 let firstUser = new User("Brandon",31)
 let secondUser = new User("Batman",17);
 
-console.log(firstUser,secondUser)
+let adminUser = new Admin("Admin",38);
+
+console.log(adminUser);
