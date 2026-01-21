@@ -1,52 +1,87 @@
-const user = {
-    name:"Brandon",
-    age: 31,
-    hobbies: [],
-    greet: function(){
-        console.log("Hej!")
+class Book {
+    constructor(title,author){
+        this.title = title;
+        this.author = author;
+    }
+    getTitle(){ return "Titel: " + this.title}
+    getAuthor() {return "Författare: " + this.author}
+}
+
+let book1 = new Book("Harry Potter", "JK Rowling")
+let book2 = new Book("Harry Potter 2", "JK Rowling")
+
+//Uppgift 2
+
+class Employee {
+    constructor(firstName,lastName){
+        this.fullname = `${firstName} ${lastName}`;
+        this.email = `${firstName}.${lastName}@ankademin.com`.toLowerCase();    
     }
 }
 
-let fruits = ["Äpple","Päron","Mango"];
+const employee1 = new Employee("Brandon", "Tsegai");
 
-let fruitsInstance = new Array("Äpple","Päron","Mango")
+//Uppgift 3
 
-let milkshakes = fruits.map((x) => {return x + "milkshake"}) 
+class Calculator {
 
-let myName = "Brandon";
-
-let balance = 999.327568585;
-
-console.log(balance.toFixed(3));
-
-//En klass (ett recept på objekt som vi sen skapar upp)
-class User {
-    constructor(name,age){
-        this.name = name;
-        this.age = age;
-        this.isLegal = age > 18
+    add(a,b){
+        return a+b
+    }
+    subtract(a,b){
+        return a-b
+    }
+    multiply(x,y){
+        return x*y
+    }
+    divide(x,y){
+        return x/y 
     }
 
-    greet(){
-        console.log("Hej! Jag heter " + this.name)
-    }
 
 }
 
+let calculator = new Calculator()
 
-// if(2+2 === 4){
-//     return "True"
-// } else {
-//     return "False"
-// }
+// console.log(calculator.add(50,50));
 
+//Uppgift 4
 
-// What ? True : False
+class IceCream {
+    constructor(flavor,numSprinkles){
+        this.flavor = flavor;
+        this.numSprinkles = numSprinkles;
+    }
+    getSweetness(){
+        let sweetness = this.numSprinkles;
 
-2+2=== 4 ? "Hej" : "Hejdå"
+        if(this.flavor === "Vanilla" || this.flavor === "ChocolateChip"){
+            sweetness += 5;
+        } else if (this.flavor === "Strawberry" || this.flavor === "Chocolate"){
+            sweetness +=10;
+        } else {
+             return sweetness
+        }
+        return sweetness
+    }
+}
 
-// Två instanser av klassen User
-let firstUser = new User("Brandon",31)
-let secondUser = new User("Batman",17);
+let vanillaIceCream = new IceCream("Vanilla", 11);
+let strawberryIceCream = new IceCream("Strawberry", 7);
+let chocolateIceCream = new IceCream("Chocolate",20)
 
-console.log(firstUser,secondUser)
+vanillaIceCream.getSweetness() // 16
+
+const sweetestIceCream = (arr) => {
+
+    let highestSweetness = 0;
+    arr.forEach(x => {
+       let sweetness = x.getSweetness();
+       if(sweetness > highestSweetness){
+        highestSweetness = sweetness;
+       }
+    })
+    return highestSweetness
+}
+
+console.log(sweetestIceCream([vanillaIceCream,strawberryIceCream, chocolateIceCream]));
